@@ -1,88 +1,43 @@
-<div align="center">
+# File System MCP
 
-# MCP File System
+<p align="center">
+  <img src="docs/img/cover.jpg" alt="File System MCP cover" width="560">
+</p>
 
-**RAG over local files without uploading stuff anywhere**  
-**Just give ROUGH direction of file location**
-
-*An MCP (Model Context Protocol) server for intelligent file search  and semantic document retrieval*
-
-![Python](https://img.shields.io/badge/python-3.11+-ff6b6b.svg?style=flat-square)
-![MCP](https://img.shields.io/badge/MCP-compatible-4ecdc4.svg?style=flat-square)
-![ChromaDB](https://img.shields.io/badge/ChromaDB-vector%20storage-45b7d1.svg?style=flat-square)
-
-</div>
-
-## This is what we do!
-
-**Recursive directory traversal** so the user does not need to specify exact file paths. Just tell me the parent directory and we will find it.
-
-**RAG document ingest and retrieval**  on all your local files - separated across directories and disks - to answer your intuitive queries.
+An MCP server for RAG over local files without uploading anything. Give it a rough parent folder and a file name; it finds the file, indexes it locally and answers questions from it.
 
 ## Architecture
 
-```
-mcp_server.py           # main mcp server with 3 tools
-├── tool_helpers/
-│   ├── file_search_helpers.py      # file system operations  
-│   ├── rag_ingest_helpers.py       # document processing pipeline
-│   └── rag_retrieval_helpers.py    # vector search & retrieval
-└── chroma_db/          # persistent vector storage
-```
+<p align="center">
+  <img src="docs/img/architecture.png" alt="File System MCP architecture" width="820">
+</p>
+
+The server exposes three tools: find a file under a folder, ingest documents (`.txt`, `.md`, `.pdf`) into ChromaDB, and retrieve the top 5 matching chunks.
 
 ## Quick start
 
-#### *Installation*
 ```bash
 git clone <repository>
 cd MCP_File_System
-
-# Setup uv for faster processing
 uv init
 uv venv
 .\.venv\Scripts\activate
-
 uv add "mcp[cli]" httpx chromadb open-clip-torch torch torchvision nltk Pillow
-
 ```
 
-#### *Claude Desktop Integration*
+Claude Desktop config:
 
 ```json
 {
   "mcpServers": {
     "mcp_file_system": {
       "command": "uv",
-      "args": ["--directory",
-      "/path/to/MCP_File_System",
-      "run",
-      "mcp_server.py"
-      ]
+      "args": ["--directory", "/path/to/MCP_File_System", "run", "mcp_server.py"]
     }
   }
 }
 ```
 
-## Tech Recipe
+## Stack
 
-| Component | Technology | Purpose |
-|-----------|------------|---------|
-| **Server** | FastMCP | mcp protocol implementation |
-| **Embeddings** | openai clip | easy and free init |
-| **storage** | chromadb | vector database |
-
-#### *Supported formats*
-
-- ✅ **text files** (.txt)
-- ✅ **markdown** (.md)  
-- ⏳ **PDF functionality --> OUT NOW!**
-
-<br>
-
-<div align="center">
-
-**built for the busy people with doc heavy work**
-
-*local processing • persistent storage*
-
-</div>
+FastMCP server, OpenCLIP embeddings, ChromaDB storage.
